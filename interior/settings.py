@@ -29,10 +29,14 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 
 DEBUG = os.getenv("DEBUG") == "True"
 
-ALLOWED_HOSTS = os.getenv(
-    "ALLOWED_HOSTS",
-    "127.0.0.1,localhost"
-).split(",")
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv(
+        "ALLOWED_HOSTS",
+        "127.0.0.1,localhost"
+    ).split(",")
+    if host.strip()
+]
 
 
 # Application definition
@@ -77,9 +81,19 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "https://okdecoration.ae",
+    "https://www.okdecoration.ae",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
+
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://okdecoration.ae",
+    "https://www.okdecoration.ae",
+]
 
 
 ROOT_URLCONF = 'interior.urls'
@@ -208,3 +222,34 @@ STATIC_URL = 'static/'
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+
+# ===============================
+# Email - Zoho Mail
+# ===============================
+
+# EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+# EMAIL_HOST = "smtp.zoho.com"
+# EMAIL_PORT = 587
+
+# EMAIL_USE_TLS = True
+# EMAIL_USE_SSL = False
+
+# EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+# EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+
+# DEFAULT_FROM_EMAIL = os.getenv(
+#     "DEFAULT_FROM_EMAIL",
+#     "info@okdecoration.ae"
+# )
+
+# CONTACT_NOTIFICATION_EMAIL = os.getenv(
+#     "CONTACT_NOTIFICATION_EMAIL",
+#     "info@okdecoration.ae"
+# )
+
+# QUOTATION_NOTIFICATION_EMAIL = os.getenv(
+#     "QUOTATION_NOTIFICATION_EMAIL",
+#     "info@okdecoration.ae"
+# )
